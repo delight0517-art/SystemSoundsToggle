@@ -18,11 +18,12 @@ Windows **시스템 사운드(알림음)**만 원클릭으로 음소거/해제�
 
 ---
 
-## 다운로드 및 사용법 (일반 사용자)
+## 다운로드 및 설치 (일반 사용자)
 
-1. [Releases](../../releases) 페이지에서 최신 `SystemSoundsToggle-v1.0.0-win.zip` 파일을 다운로드하고 원하는 폴더에 압축을 풉니다.
-2. `install_shortcut.bat`을 더블클릭하면 바탕화면에 **`시스템 사운드 음소거`** 바로가기가 생성됩니다.
+1. [Releases](../../releases) 페이지에서 **`SystemSoundsToggle-Setup.exe`**를 다운로드해 실행합니다.
+2. **설치하기**를 누르면 자동으로 설치되고 바탕화면에 **`시스템 사운드 음소거`** 아이콘이 생성됩니다.
 3. 이제 바탕화면 아이콘을 클릭할 때마다 시스템 사운드가 켜지고 꺼지며 아이콘이 바뀝니다.
+4. **제거(Uninstall):** Windows **설정 → 앱 → 설치된 앱**에서 제거하거나, 시작 메뉴의 `SystemSoundsToggle 제거` 또는 `SystemSoundsToggle-Setup.exe`를 다시 실행해 바로 삭제할 수 있습니다.
 
 ---
 

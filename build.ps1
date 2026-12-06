@@ -84,9 +84,24 @@ Write-Host "Compiling SystemSoundsToggle.exe..."
 if ($LASTEXITCODE -ne 0) { throw "Compilation failed with exit code $LASTEXITCODE" }
 Write-Host "Build succeeded: $(Join-Path $dir 'SystemSoundsToggle.exe')"
 
+$distDir = Join-Path $dir "dist"
+if (-not (Test-Path $distDir)) { New-Item -ItemType Directory -Path $distDir | Out-Null }
+$setupExe = Join-Path $distDir "SystemSoundsToggle-Setup.exe"
+
+Write-Host "Compiling SystemSoundsToggle-Setup.exe..."
+& $csc /nologo /target:winexe /optimize+ `
+    "/win32icon:$(Join-Path $dir 'icon_muted.ico')" `
+    "/out:$setupExe" `
+    "/resource:$(Join-Path $dir 'SystemSoundsToggle.exe'),SystemSoundsToggle.exe" `
+    "/resource:$(Join-Path $dir 'icon_muted.ico'),icon_muted.ico" `
+    "/resource:$(Join-Path $dir 'icon_unmuted.ico'),icon_unmuted.ico" `
+    /r:System.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll `
+    (Join-Path $dir "Installer.cs")
+
+if ($LASTEXITCODE -ne 0) { throw "Setup compilation failed with exit code $LASTEXITCODE" }
+Write-Host "Setup build succeeded: $setupExe"
+
 if ($Package) {
-    $distDir = Join-Path $dir "dist"
-    if (-not (Test-Path $distDir)) { New-Item -ItemType Directory -Path $distDir | Out-Null }
     $zipPath = Join-Path $distDir "SystemSoundsToggle-$Version-win.zip"
     if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 
